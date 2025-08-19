@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1280" height="1024" viewBox="0 0 1280 1024" xml:space="preserve">
+<desc>Created with Fabric.js 3.6.3</desc>
+<defs>
+</defs>
+<g transform="matrix(1.9692780337941629 0 0 1.9692780337941629 640.0153846153846 512.012312418764)" id="background-logo"  >
+<rect style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  paint-order="stroke"  x="-325" y="-260" rx="0" ry="0" width="650" height="520" />
+</g>
+<g transform="matrix(1.9692780337941629 0 0 1.9692780337941629 640.0153846153846 377.56816768663697)" id="logo-logo"  >
+<g style=""  paint-order="stroke"   >
+		<g transform="matrix(0.9675784713936725 0 0 -0.9675784713936725 -52.19553685009595 -92.21796895158818)"  >
+<linearGradient id="SVGID_21_228584" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-144.60405 -144.60405 -144.60405 144.60405 588.63831 568.86908)"  x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" style="stop-color:rgb(165,165,165);stop-opacity: 1"/>
+<stop offset="21.872903%" style="stop-color:rgb(165,165,165);stop-opacity: 1"/>
+<stop offset="65.4054%" style="stop-color:rgb(141,141,141);stop-opacity: 1"/>
+<stop offset="100%" style="stop-color:rgb(99,99,99);stop-opacity: 1"/>
+</linearGradient>
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: url(#SVGID_21_228584); fill-rule: nonzero; opacity: 1;"  paint-order="stroke"  transform=" translate(-487.3185, -455.605)" d="m 488.275 492.89 l -50.681 -50.682 c 5.958 -5.908 12.237 -11.449 19.038 -16.371 v 0 c 2.721 -1.969 4.785 -4.596 5.842 -7.517 v 0 l 74.569 74.57 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(0.9675784713936725 0 0 -0.9675784713936725 -100.95762149445142 -109.00545543026826)"  >
+<linearGradient id="SVGID_22_228585" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-144.60405 -144.60405 -144.60405 144.60405 550.7699 606.73755)"  x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" style="stop-color:rgb(165,165,165);stop-opacity: 1"/>
+<stop offset="21.872903%" style="stop-color:rgb(165,165,165);stop-opacity: 1"/>
+<stop offset="65.4054%" style="stop-color:rgb(141,141,141);stop-opacity: 1"/>
+<stop offset="100%" style="stop-color:rgb(99,99,99);stop-opacity: 1"/>
+</linearGradient>
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: url(#SVGID_22_228585); fill-rule: nonzero; opacity: 1;"  paint-order="stroke"  transform=" translate(-436.9225, -472.955)" d="m 406.633 492.89 v -15.551 c 6.817 -8.163 13.599 -16.419 20.709 -24.319 v 0 l 39.87 39.87 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(0.9675784713936725 0 0 -0.9675784713936725 -0.8026063420210221 -75.79961365974455)"  >
+<linearGradient id="SVGID_23_228586" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-144.60405 -144.60405 -144.60405 144.60405 623.5542 533.95319)"  x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" style="stop-color:rgb(165,165,165);stop-opacity: 1"/>
+<stop offset="21.872903%" style="stop-color:rgb(165,165,165);stop-opacity: 1"/>
+<stop offset="65.4054%" style="stop-color:rgb(141,141,141);stop-opacity: 1"/>
+<stop offset="100%" style="stop-color:rgb(99,99,99);stop-opacity: 1"/>
+</linearGradient>
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: url(#SVGID_23_228586); fill-rule: nonzero; opacity: 1;"  paint-order="stroke"  transform=" translate(-540.4335, -438.63649999999996)" d="m 558.107 492.89 l -84.115 -84.115 c 8.555 -7.955 17.549 -15.882 24.377 -24.392 v 0 L 606.875 492.89 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(0.9675784713936725 0 0 -0.9675784713936725 49.156856660684184 -57.271937300262806)"  >
+<linearGradient id="SVGID_24_228587" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-144.60405 -144.60405 -144.60405 144.60405 658.94537 498.56204)"  x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" style="stop-color:rgb(165,165,165);stop-opacity: 1"/>
+<stop offset="21.872903%" style="stop-color:rgb(165,165,165);stop-opacity: 1"/>
+<stop offset="65.4054%" style="stop-color:rgb(141,141,141);stop-opacity: 1"/>
+<stop offset="100%" style="stop-color:rgb(99,99,99);stop-opacity: 1"/>
+</linearGradient>
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: url(#SVGID_24_228587); fill-rule: nonzero; opacity: 1;"  paint-order="stroke"  transform=" translate(-592.067, -419.488)" d="M 627.939 492.89 L 508.241 373.193 c 7.896 -8.201 16.053 -17.09 23.564 -27.107 v 0 L 675.893 492.89 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(0.9675784713936725 0 0 -0.9675784713936725 -1.9714411354646018 2.842171e-14)"  >
+<linearGradient id="SVGID_25_228588" gradientUnits="userSpaceOnUse" gradientTransform="matrix(310.69571 -310.69571 -310.69571 -310.69571 345.05185 421.87836)"  x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" style="stop-color:rgb(165,165,165);stop-opacity: 1"/>
+<stop offset="21.872903%" style="stop-color:rgb(165,165,165);stop-opacity: 1"/>
+<stop offset="65.4054%" style="stop-color:rgb(141,141,141);stop-opacity: 1"/>
+<stop offset="100%" style="stop-color:rgb(99,99,99);stop-opacity: 1"/>
+</linearGradient>
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: url(#SVGID_25_228588); fill-rule: nonzero; opacity: 1;"  paint-order="stroke"  transform=" translate(-539.2255, -360.29699999999997)" d="m 406.633 227.704 h 58.655 l -17.419 17.421 c -1.295 -0.349 -2.651 -0.552 -4.056 -0.552 v 0 c -8.608 0 -15.586 6.978 -15.586 15.586 v 0 c 0 8.609 6.978 15.587 15.586 15.587 v 0 c 8.608 0 15.587 -6.978 15.587 -15.587 v 0 c 0 -1.66 -0.265 -3.257 -0.746 -4.757 v 0 l 27.697 -27.698 h 50.126 l -87.851 87.852 c -1.517 -0.492 -3.132 -0.766 -4.813 -0.766 v 0 c -8.608 0 -15.586 6.979 -15.586 15.587 v 0 c 0 8.608 6.978 15.587 15.586 15.587 v 0 c 8.608 0 15.587 -6.979 15.587 -15.587 v 0 c 0 -1.384 -0.198 -2.718 -0.537 -3.995 v 0 l 98.678 -98.678 h 48.768 L 448.334 385.68 c -1.431 -0.434 -2.947 -0.672 -4.521 -0.672 v 0 c -8.608 0 -15.586 6.979 -15.586 15.586 v 0 c 0 8.609 6.978 15.588 15.586 15.588 v 0 c 8.608 0 15.587 -6.979 15.587 -15.588 v 0 c 0 -1.494 -0.223 -2.934 -0.615 -4.302 v 0 L 627.372 227.704 h 44.446 L 406.633 492.89 Z" stroke-linecap="round" />
+</g>
+</g>
+</g>
+<g transform="matrix(1.9692780337941629 0 0 1.9692780337941629 640.0504816115924 743.7361799386545)" id="text-logo-path"  >
+<path style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(165,165,165); fill-rule: nonzero; opacity: 1;"  paint-order="stroke"  transform=" translate(-131.04500000000002, 25.555)" d="M 13.22 0 L 1.46 0 L 1.46 -51.11 L 13.22 -51.11 L 13.22 -31.47 L 17.15 -31.47 Q 18.82 -31.47 19.96 -32.6 Q 21.1 -33.72 21.1 -35.4 L 21.1 -35.4 L 21.1 -51.11 L 32.86 -51.11 L 32.86 -35.4 Q 32.86 -32.4 31.9 -29.87 L 31.9 -29.87 Q 35.86 -27.98 38.3 -24.2 Q 40.74 -20.42 40.74 -15.68 L 40.74 -15.68 L 40.74 0 L 28.98 0 L 28.98 -15.68 Q 28.98 -17.36 27.86 -18.5 Q 26.73 -19.64 25.02 -19.64 L 25.02 -19.64 L 13.22 -19.64 L 13.22 0 Z M 55.39 0 L 43.63 0 L 57.28 -51.11 L 57.42 -51.11 L 69.11 -51.11 L 69.26 -51.11 L 82.91 0 L 71.15 0 L 63.27 -29.34 L 55.39 0 Z M 90.32 -39.28 L 78.49 -39.28 L 78.49 -51.11 L 113.88 -51.11 L 113.88 -39.28 L 102.05 -39.28 L 102.05 0 L 90.32 0 L 90.32 -39.28 Z M 121.26 0 L 109.5 0 L 123.15 -51.11 L 123.29 -51.11 L 134.99 -51.11 L 135.13 -51.11 L 148.78 0 L 137.02 0 L 129.14 -29.34 L 121.26 0 Z M 148.74 -15.68 L 148.74 -15.68 L 148.74 -51.11 L 160.58 -51.11 L 160.58 -15.68 Q 160.58 -14.08 161.7 -12.92 Q 162.82 -11.76 164.43 -11.76 L 164.43 -11.76 L 176.26 -11.76 L 176.26 0 L 164.43 0 Q 161.15 0 158.3 -1.25 Q 155.45 -2.5 153.34 -4.6 Q 151.24 -6.7 149.99 -9.55 Q 148.74 -12.4 148.74 -15.68 Z M 179.19 -15.68 L 179.19 -15.68 L 179.19 -35.4 Q 179.19 -38.67 180.43 -41.53 Q 181.68 -44.38 183.78 -46.5 Q 185.89 -48.62 188.74 -49.87 Q 191.59 -51.11 194.87 -51.11 L 194.87 -51.11 L 202.75 -51.11 Q 206.03 -51.11 208.88 -49.87 Q 211.73 -48.62 213.85 -46.5 Q 215.97 -44.38 217.22 -41.53 Q 218.47 -38.67 218.47 -35.4 L 218.47 -35.4 L 218.47 -15.68 Q 218.47 -12.4 217.22 -9.55 Q 215.97 -6.7 213.85 -4.6 Q 211.73 -2.5 208.89 -1.25 Q 206.06 0 202.75 0 L 202.75 0 L 194.87 0 Q 191.59 0 188.74 -1.25 Q 185.89 -2.5 183.78 -4.6 Q 181.68 -6.7 180.43 -9.55 Q 179.19 -12.4 179.19 -15.68 Z M 190.95 -35.4 L 190.95 -15.68 Q 190.95 -14.08 192.07 -12.92 Q 193.19 -11.76 194.87 -11.76 L 194.87 -11.76 L 202.75 -11.76 Q 204.42 -11.76 205.56 -12.92 Q 206.7 -14.08 206.7 -15.68 L 206.7 -15.68 L 206.7 -35.4 Q 206.7 -37 205.58 -38.14 Q 204.46 -39.28 202.75 -39.28 L 202.75 -39.28 L 194.87 -39.28 Q 193.19 -39.28 192.07 -38.14 Q 190.95 -37 190.95 -35.4 L 190.95 -35.4 Z M 221.35 -15.68 L 221.35 -15.68 L 221.35 -35.4 Q 221.35 -38.67 222.6 -41.53 Q 223.85 -44.38 225.95 -46.5 Q 228.05 -48.62 230.91 -49.87 Q 233.76 -51.11 237.04 -51.11 L 237.04 -51.11 L 244.91 -51.11 Q 248.19 -51.11 251.04 -49.87 Q 253.9 -48.62 256.02 -46.5 Q 258.14 -44.38 259.39 -41.53 Q 260.63 -38.67 260.63 -35.4 L 260.63 -35.4 L 248.87 -35.4 Q 248.87 -37 247.75 -38.14 Q 246.62 -39.28 244.91 -39.28 L 244.91 -39.28 L 237.04 -39.28 Q 235.36 -39.28 234.24 -38.14 Q 233.12 -37 233.12 -35.4 L 233.12 -35.4 L 233.12 -15.68 Q 233.12 -14.08 234.24 -12.92 Q 235.36 -11.76 237.04 -11.76 L 237.04 -11.76 L 244.91 -11.76 Q 246.59 -11.76 247.73 -12.92 Q 248.87 -14.08 248.87 -15.68 L 248.87 -15.68 L 248.87 -19.64 L 244.91 -19.64 L 244.91 -31.47 L 260.63 -31.47 L 260.63 -19.64 L 260.63 -15.68 Q 260.63 -12.4 259.39 -9.55 Q 258.14 -6.7 256.02 -4.6 Q 253.9 -2.5 251.06 -1.25 Q 248.23 0 244.91 0 L 244.91 0 L 237.04 0 Q 233.76 0 230.91 -1.25 Q 228.05 -2.5 225.95 -4.6 Q 223.85 -6.7 222.6 -9.55 Q 221.35 -12.4 221.35 -15.68 Z" stroke-linecap="round" />
+</g>
+</svg>

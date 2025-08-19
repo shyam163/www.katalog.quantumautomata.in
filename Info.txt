@@ -1,0 +1,9 @@
+Products
+1. server : NAS using zfs with redundancy and large storage in ranges of petabytes
+2. home media server
+3. High End Workstations : Audio Production Builds ,Video Production builds : available for purchase and rent
+4. Gaming Pc
+5. Custom firewall solutions
+
+Experience Centre
+Arsenotech

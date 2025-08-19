@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Katalog Technology Solutions</title>
+    <meta name="description" content="Contact Katalog for premium technology solutions. Get in touch for custom quotes, technical support, or schedule a visit to our Experience Center.">
+    <meta name="keywords" content="contact, technology solutions, custom quote, technical support, consultation">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="logo/website_logo_transparent_background.png">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="container-wide">
+                <div class="nav-content">
+                    <a href="index.html" class="nav-brand">
+                        <img src="images/mainlogo.png" alt="KATALOG Logo" class="nav-logo">
+                    </a>
+                    
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="products.html" class="nav-link">Products</a></li>
+                        <li><a href="arsenotech.html" class="nav-link">Experience</a></li>
+                        <li><a href="clients.html" class="nav-link">Clients</a></li>
+                        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                    </ul>
+                    
+                    <div class="nav-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contact Hero -->
+    <section class="product-hero">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="fade-in">Get In Touch</h1>
+                <p class="fade-in" style="font-size: 1.25rem; color: var(--text-light); max-width: 600px; margin: 0 auto;">Ready to transform your technology? Contact our experts for custom quotes, technical support, or to schedule a visit to our Experience Center.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-3">
+                <div class="card fade-in text-center">
+                    <h3>Phone Support</h3>
+                    <p style="font-size: 1.5rem; font-weight: 600; color: var(--accent-blue); margin: 1rem 0;">+1 (555) 123-4567</p>
+                    <p>Available Monday-Friday 9AM-6PM EST<br>Saturday 10AM-4PM EST</p>
+                </div>
+                
+                <div class="card fade-in text-center">
+                    <h3>Email Contact</h3>
+                    <p style="font-size: 1.5rem; font-weight: 600; color: var(--accent-blue); margin: 1rem 0;">info@katalog.com</p>
+                    <p>We respond to all inquiries within 24 hours<br>Include your project details</p>
+                </div>
+                
+                <div class="card fade-in text-center">
+                    <h3>Location</h3>
+                    <p style="font-size: 1.5rem; font-weight: 600; color: var(--accent-blue); margin: 1rem 0;">Tech Innovation District</p>
+                    <p>Visit our Arsenotech Experience Center<br>Appointments available daily</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="section" style="background-color: var(--background-light-gray);">
+        <div class="container">
+            <div class="text-center mb-3">
+                <h2 class="fade-in">Send Us a Message</h2>
+                <p class="fade-in">Fill out the form below and we'll get back to you within 24 hours with a detailed response.</p>
+            </div>
+            
+            <form id="contact-form" class="form fade-in">
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name *</label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                    </div>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company" class="form-label">Company/Organization</label>
+                        <input type="text" id="company" name="company" class="form-input">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service" class="form-label">Service Interest *</label>
+                    <select id="service" name="service" class="form-select" required>
+                        <option value="">Select a service...</option>
+                        <option value="nas-servers">NAS Servers & Enterprise Storage</option>
+                        <option value="gaming-pcs">Custom Gaming PCs</option>
+                        <option value="workstations">Professional Workstations</option>
+                        <option value="media-servers">Home Media Servers</option>
+                        <option value="firewall-solutions">Custom Firewall Solutions</option>
+                        <option value="experience-center">Experience Center Visit</option>
+                        <option value="technical-support">Technical Support</option>
+                        <option value="custom-consultation">Custom Consultation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="budget" class="form-label">Budget Range</label>
+                    <select id="budget" name="budget" class="form-select">
+                        <option value="">Select budget range...</option>
+                        <option value="under-1000">Under $1,000</option>
+                        <option value="1000-2500">$1,000 - $2,500</option>
+                        <option value="2500-5000">$2,500 - $5,000</option>
+                        <option value="5000-10000">$5,000 - $10,000</option>
+                        <option value="10000-25000">$10,000 - $25,000</option>
+                        <option value="25000-50000">$25,000 - $50,000</option>
+                        <option value="50000-plus">$50,000+</option>
+                        <option value="consulting">Consulting Only</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="timeline" class="form-label">Project Timeline</label>
+                    <select id="timeline" name="timeline" class="form-select">
+                        <option value="">When do you need this completed?</option>
+                        <option value="asap">As soon as possible</option>
+                        <option value="1-2-weeks">1-2 weeks</option>
+                        <option value="1-month">Within 1 month</option>
+                        <option value="1-3-months">1-3 months</option>
+                        <option value="3-6-months">3-6 months</option>
+                        <option value="flexible">Timeline is flexible</option>
+                        <option value="planning">Just planning/researching</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject" class="form-label">Subject *</label>
+                    <input type="text" id="subject" name="subject" class="form-input" required placeholder="Brief description of your inquiry">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" class="form-label">Message *</label>
+                    <textarea id="message" name="message" class="form-textarea" required placeholder="Please provide details about your requirements, technical specifications, or any questions you have. The more information you provide, the better we can assist you."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" required>
+                        <span>I agree to be contacted regarding my inquiry and understand that my information will be kept confidential.</span>
+                    </label>
+                </div>
+                
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Quick Contact Options -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-3">
+                <h2 class="fade-in">Quick Contact Options</h2>
+                <p class="fade-in">Need immediate assistance? Try these quick contact methods</p>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="card fade-in">
+                    <h3>Technical Emergency</h3>
+                    <p>For existing clients with urgent technical issues:</p>
+                    <p style="font-size: 1.25rem; font-weight: 600; color: var(--accent-blue); margin: 1rem 0;">+1 (555) 123-4567 ext. 911</p>
+                    <p>24/7 emergency support for enterprise clients</p>
+                </div>
+                
+                <div class="card fade-in">
+                    <h3>Social Media</h3>
+                    <p>Follow us for updates and quick questions:</p>
+                    <p style="font-size: 1.25rem; font-weight: 600; color: var(--accent-blue); margin: 1rem 0;">
+                        <a href="https://instagram.com/katalog_tech" target="_blank" style="color: var(--accent-blue);">@katalog_tech</a>
+                    </p>
+                    <p>Instagram DMs answered within 4 hours during business days</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background-color: var(--background-light-gray);">
+        <div class="container">
+            <div class="text-center mb-3">
+                <h2 class="fade-in">Frequently Asked Questions</h2>
+                <p class="fade-in">Common questions about our services and process</p>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="fade-in">
+                    <h3>How long does a custom build take?</h3>
+                    <p>Most custom builds take 1-2 weeks from order confirmation to delivery. Complex enterprise solutions may take 3-4 weeks. Rush orders available for additional fee.</p>
+                    
+                    <h3>Do you provide warranty and support?</h3>
+                    <p>Yes, all our builds include 2-year parts and labor warranty, plus ongoing technical support. Enterprise clients receive 24/7 support options.</p>
+                    
+                    <h3>Can I upgrade my system later?</h3>
+                    <p>Absolutely! We design all systems with upgrade paths in mind and can perform upgrades at our facility or provide remote guidance.</p>
+                </div>
+                
+                <div class="fade-in">
+                    <h3>Do you offer financing options?</h3>
+                    <p>Yes, we offer flexible payment plans and leasing options for both individuals and businesses. Contact us for details about your specific needs.</p>
+                    
+                    <h3>What's included in the Experience Center visit?</h3>
+                    <p>Free consultation, hands-on testing of different configurations, performance demonstrations, and personalized recommendations based on your needs.</p>
+                    
+                    <h3>Do you service other brands?</h3>
+                    <p>While we specialize in custom builds, we also provide upgrade, repair, and consultation services for existing systems from any manufacturer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background-color: var(--primary-color); color: white;">
+        <div class="container text-center">
+            <h2 class="fade-in" style="color: white;">Ready to Start Your Project?</h2>
+            <p class="fade-in" style="color: rgba(255, 255, 255, 0.9);">Whether you need a custom build, technical consultation, or want to visit our Experience Center, we're here to help bring your technology vision to life.</p>
+            <div class="mt-2">
+                <a href="arsenotech.html" class="btn btn-primary fade-in" style="background-color: white; color: var(--primary-color); margin-right: 1rem;">Schedule Experience Center Visit</a>
+                <a href="tel:+15551234567" class="btn btn-secondary fade-in" style="border-color: white; color: white;">Call Now: (555) 123-4567</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Katalog</h3>
+                    <p style="color: rgba(255, 255, 255, 0.8);">Premium technology solutions for professionals, gamers, and enterprises.</p>
+                    <div style="margin-top: 1rem;">
+                        <p style="color: rgba(255, 255, 255, 0.8);">Follow us: <a href="https://instagram.com/katalog_tech" target="_blank" style="color: white;">@katalog_tech</a></p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Products</h3>
+                    <a href="product-nas.html">NAS Servers</a>
+                    <a href="product-gaming.html">Gaming PCs</a>
+                    <a href="product-workstations.html">Workstations</a>
+                    <a href="product-media.html">Media Servers</a>
+                    <a href="product-firewall.html">Firewall Solutions</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <a href="arsenotech.html">Experience</a>
+                    <a href="clients.html">Client Testimonials</a>
+                    <a href="contact.html">Technical Support</a>
+                    <a href="contact.html">Custom Consultation</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 0.5rem;">Phone: +1 (555) 123-4567</p>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 0.5rem;">Email: info@katalog.com</p>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 0.5rem;">Location: Tech Innovation District</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Katalog. All rights reserved. | Powered by premium technology solutions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Katalog Technology Solutions</title>
+    <meta name="description" content="Browse our complete catalog of technology solutions including NAS servers, gaming PCs, workstations, media servers, and custom firewall solutions.">
+    <meta name="keywords" content="technology products, NAS servers, gaming PCs, workstations, media servers, firewall solutions">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="logo/website_logo_transparent_background.png">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="container-wide">
+                <div class="nav-content">
+                    <a href="index.html" class="nav-brand">
+                        <img src="images/mainlogo.png" alt="KATALOG Logo" class="nav-logo">
+                    </a>
+                    
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="products.html" class="nav-link active">Products</a></li>
+                        <li><a href="arsenotech.html" class="nav-link">Experience</a></li>
+                        <li><a href="clients.html" class="nav-link">Clients</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                    
+                    <div class="nav-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Product Hero -->
+    <section class="product-hero">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="fade-in">Our Technology Solutions</h1>
+                <p class="fade-in" style="font-size: 1.25rem; color: var(--text-light); max-width: 600px; margin: 0 auto;">Discover our comprehensive range of premium technology solutions designed for professionals, gamers, and enterprises.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Filters -->
+    <section class="section" style="background-color: var(--background-light-gray); padding: 2rem 0;">
+        <div class="container">
+            <div class="text-center mb-2">
+                <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+                    <button class="btn btn-secondary filter-btn active" data-filter="all">All Products</button>
+                    <button class="btn btn-secondary filter-btn" data-filter="storage">Storage</button>
+                    <button class="btn btn-secondary filter-btn" data-filter="gaming">Gaming</button>
+                    <button class="btn btn-secondary filter-btn" data-filter="professional">Professional</button>
+                    <button class="btn btn-secondary filter-btn" data-filter="media">Media</button>
+                    <button class="btn btn-secondary filter-btn" data-filter="security">Security</button>
+                </div>
+                
+                <div style="max-width: 400px; margin: 0 auto;">
+                    <input type="text" id="search-input" class="form-input" placeholder="Search products...">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="section">
+        <div class="container">
+            <div class="product-grid">
+                <!-- Enterprise NAS Servers -->
+                <div class="card fade-in" data-category="storage">
+                    <img src="images/server nas.jpg" alt="Enterprise NAS Server" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Enterprise NAS Servers</h3>
+                        <p class="card-description">Petabyte-scale storage solutions with ZFS redundancy. TrueNAS Enterprise and 45Drives Storinator systems designed for mission-critical data storage and management.</p>
+                        <div class="card-price">Contact for Quote</div>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">ZFS</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">Enterprise</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">Petabyte Scale</span>
+                        </div>
+                        <a href="product-nas.html" class="btn btn-primary">Get Quote</a>
+                    </div>
+                </div>
+
+                <!-- Gaming PCs -->
+                <div class="card fade-in" data-category="gaming">
+                    <img src="images/gaming.jpg" alt="Custom Gaming PC" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Custom Gaming PCs</h3>
+                        <p class="card-description">2025 gaming builds featuring the latest GPUs and CPUs. From budget 1080p systems to premium 4K gaming rigs with RTX 4090 and AMD Ryzen 7800X3D processors.</p>
+                        <div class="card-price">Contact for Quote</div>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">RTX 4090</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">AMD 7800X3D</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">4K Gaming</span>
+                        </div>
+                        <a href="product-gaming.html" class="btn btn-primary">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Professional Workstations -->
+                <div class="card fade-in" data-category="professional">
+                    <img src="images/workstation.jpg" alt="Professional Workstation" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Professional Workstations</h3>
+                        <p class="card-description">High-end workstations optimized for audio and video production. Available for purchase or rental with professional-grade components and certified drivers.</p>
+                        <div class="card-price">Contact for Quote</div>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">Audio Production</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">Video Editing</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">Rental Available</span>
+                        </div>
+                        <a href="product-workstations.html" class="btn btn-primary">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Home Media Servers -->
+                <div class="card fade-in" data-category="media">
+                    <img src="images/storage ssd.jpg" alt="Home Media Server" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Home Media Servers</h3>
+                        <p class="card-description">Jellyfin-based media servers with 4K HDR streaming capabilities. Perfect for home entertainment systems with support for all major media formats.</p>
+                        <div class="card-price">Contact for Quote</div>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">Jellyfin</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">4K HDR</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">Home Theater</span>
+                        </div>
+                        <a href="product-media.html" class="btn btn-primary">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Custom Firewall Solutions -->
+                <div class="card fade-in" data-category="security">
+                    <img src="images/firewall.jpg" alt="Custom Firewall Solution" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Custom Firewall Solutions</h3>
+                        <p class="card-description">Enterprise-grade firewall solutions using pfSense and OPNsense. Next-generation firewall capabilities with advanced threat protection for businesses.</p>
+                        <div class="card-price">Custom Quote</div>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">pfSense</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">OPNsense</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">Enterprise NGFW</span>
+                        </div>
+                        <a href="product-firewall.html" class="btn btn-primary">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Budget Gaming PC -->
+                <div class="card fade-in" data-category="gaming">
+                    <img src="images/gaming.jpg" alt="Budget Gaming PC" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Budget Gaming PCs</h3>
+                        <p class="card-description">Affordable gaming systems that don't compromise on performance. Perfect for 1080p gaming with modern titles at high settings.</p>
+                        <div class="card-price">Contact for Quote</div>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">1080p Gaming</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">High Settings</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">Budget Friendly</span>
+                        </div>
+                        <a href="product-gaming.html" class="btn btn-primary">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Mid-Range Storage -->
+                <div class="card fade-in" data-category="storage">
+                    <img src="images/server nas 2.jpg" alt="Small Business NAS" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Small Business NAS</h3>
+                        <p class="card-description">Reliable network-attached storage solutions for small to medium businesses. RAID configurations with automated backup and remote access capabilities.</p>
+                        <div class="card-price">Contact for Quote</div>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">SMB</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">RAID</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">Remote Access</span>
+                        </div>
+                        <a href="product-nas.html" class="btn btn-primary">Get Quote</a>
+                    </div>
+                </div>
+
+                <!-- Content Creator Workstation -->
+                <div class="card fade-in" data-category="professional">
+                    <img src="images/workstation 2.jpg" alt="Content Creator Workstation" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Content Creator Workstations</h3>
+                        <p class="card-description">Optimized systems for content creators, streamers, and YouTubers. High-performance builds with dedicated encoding hardware and streaming capabilities.</p>
+                        <div class="card-price">Contact for Quote</div>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">Content Creation</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">Streaming</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">Encoding</span>
+                        </div>
+                        <a href="product-workstations.html" class="btn btn-primary">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Premium Media Server -->
+                <div class="card fade-in" data-category="media">
+                    <img src="images/storage ssd.jpg" alt="Premium Media Server" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Premium Media Servers</h3>
+                        <p class="card-description">High-capacity media servers with advanced transcoding capabilities. Support for multiple simultaneous 4K streams and extensive media libraries.</p>
+                        <div class="card-price">Contact for Quote</div>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">Multiple 4K</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; margin-right: 0.5rem;">Transcoding</span>
+                            <span style="display: inline-block; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">High Capacity</span>
+                        </div>
+                        <a href="product-media.html" class="btn btn-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories Overview -->
+    <section class="section" style="background-color: var(--background-light-gray);">
+        <div class="container">
+            <div class="text-center mb-3">
+                <h2 class="fade-in">Product Categories</h2>
+                <p class="fade-in">Explore our specialized technology solutions by category</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="card fade-in">
+                    <h3>Enterprise Storage</h3>
+                    <p>From small business NAS systems to petabyte-scale enterprise solutions with ZFS redundancy and high availability features.</p>
+                    <a href="product-nas.html" class="btn btn-secondary">Explore Storage</a>
+                </div>
+                
+                <div class="card fade-in">
+                    <h3>Gaming Systems</h3>
+                    <p>Custom-built gaming PCs for every budget and performance level. From budget 1080p builds to premium 4K gaming systems.</p>
+                    <a href="product-gaming.html" class="btn btn-secondary">Explore Gaming</a>
+                </div>
+                
+                <div class="card fade-in">
+                    <h3>Professional Workstations</h3>
+                    <p>High-performance workstations for audio/video production, 3D rendering, and professional content creation workflows.</p>
+                    <a href="product-workstations.html" class="btn btn-secondary">Explore Workstations</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background-color: var(--primary-color); color: white;">
+        <div class="container text-center">
+            <h2 class="fade-in" style="color: white;">Need a Custom Solution?</h2>
+            <p class="fade-in" style="color: rgba(255, 255, 255, 0.9);">Can't find exactly what you're looking for? We specialize in custom builds tailored to your specific requirements and budget.</p>
+            <div class="mt-2">
+                <a href="contact.html" class="btn btn-primary fade-in" style="background-color: white; color: var(--primary-color); margin-right: 1rem;">Request Custom Quote</a>
+                <a href="arsenotech.html" class="btn btn-secondary fade-in" style="border-color: white; color: white;">Visit Experience Center</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Katalog</h3>
+                    <p style="color: rgba(255, 255, 255, 0.8);">Premium technology solutions for professionals, gamers, and enterprises.</p>
+                    <div style="margin-top: 1rem;">
+                        <p style="color: rgba(255, 255, 255, 0.8);">Follow us: <a href="https://instagram.com/katalog_tech" target="_blank" style="color: white;">@katalog_tech</a></p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Products</h3>
+                    <a href="product-nas.html">NAS Servers</a>
+                    <a href="product-gaming.html">Gaming PCs</a>
+                    <a href="product-workstations.html">Workstations</a>
+                    <a href="product-media.html">Media Servers</a>
+                    <a href="product-firewall.html">Firewall Solutions</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <a href="arsenotech.html">Experience</a>
+                    <a href="clients.html">Client Testimonials</a>
+                    <a href="contact.html">Technical Support</a>
+                    <a href="contact.html">Custom Consultation</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 0.5rem;">Phone: +1 (555) 123-4567</p>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 0.5rem;">Email: info@katalog.com</p>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 0.5rem;">Location: Tech Innovation District</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Katalog. All rights reserved. | Powered by premium technology solutions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
