@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Contact Test</title>
+    <style>
+        body { font-family: Arial; margin: 50px; }
+        button { padding: 10px 20px; margin: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .log { background: #f8f9fa; padding: 10px; margin: 10px 0; font-family: monospace; border: 1px solid #dee2e6; }
+    </style>
+</head>
+<body>
+    <h1>Simple Contact Form Test</h1>
+    
+    <button onclick="testHealth()">Test Health Endpoint</button>
+    <button onclick="testContact()">Test Contact Endpoint</button>
+    <button onclick="clearLog()">Clear Log</button>
+    
+    <div id="log"></div>
+
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<div class="log">[${time}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        async function testHealth() {
+            log('Testing /health endpoint...');
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+                log(` Health check successful: ${JSON.stringify(data)}`);
+            } catch (error) {
+                log(`L Health check failed: ${error.message}`);
+            }
+        }
+
+        async function testContact() {
+            log('Testing /contact endpoint...');
+            
+            const testData = {
+                name: "Test User",
+                email: "test@example.com",
+                phone: "+1234567890",
+                company: "Test Company",
+                service: "custom-consultation",
+                budget: "1000-5000",
+                timeline: "1-month",
+                subject: "Test Subject",
+                message: "This is a test message to verify the contact form backend is working correctly."
+            };
+            
+            log(`Sending data: ${JSON.stringify(testData, null, 2)}`);
+            
+            try {
+                const response = await fetch('/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                log(`Response status: ${response.status}`);
+                log(`Response headers: ${JSON.stringify([...response.headers.entries()])}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                log(` Contact test successful: ${JSON.stringify(data)}`);
+                
+                if (data.success) {
+                    log('<‰ SUCCESS! Message should have been sent to Telegram!');
+                } else {
+                    log(`L Error in response: ${data.error}`);
+                }
+                
+            } catch (error) {
+                log(`L Contact test failed: ${error.message}`);
+            }
+        }
+
+        // Auto-test on page load
+        window.addEventListener('load', function() {
+            log('Page loaded. Click buttons to test endpoints.');
+            testHealth();
+        });
+    </script>
+</body>
+</html>

@@ -1,6 +1,9 @@
 // Katalog - Main JavaScript File
+console.log('Script.js loaded successfully');
 
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, initializing...');
+    
     // Initialize all functionality
     initNavigation();
     initSmoothScrolling();
@@ -8,6 +11,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initContactForm();
     initMobileMenu();
     initHeroAnimation();
+    
+    console.log('All initialization complete');
 });
 
 // Navigation functionality
@@ -137,20 +142,52 @@ function initAnimations() {
 // Contact form validation and submission
 function initContactForm() {
     const form = document.getElementById('contact-form');
+    console.log('initContactForm called, form found:', !!form);
     
     if (form) {
+        console.log('Adding submit event listener to form');
         form.addEventListener('submit', function(e) {
             e.preventDefault();
+            console.log('Form submit event triggered');
             
-            if (validateForm()) {
+            if (typeof window.logFormSubmission === 'function') {
+                window.logFormSubmission('🚀 Form submit event triggered!', 'info');
+                window.logFormSubmission(`🔍 Event type: ${e.type}`, 'info');
+                window.logFormSubmission(`🔍 Event target: ${e.target.id || e.target.tagName}`, 'info');
+                window.logFormSubmission(`🔍 preventDefault called: true`, 'info');
+            }
+            
+            const isValid = validateForm();
+            console.log('Form validation result:', isValid);
+            
+            if (typeof window.logFormSubmission === 'function') {
+                window.logFormSubmission(`🔍 Form validation result: ${isValid}`, isValid ? 'success' : 'error');
+                
+            }
+            
+            if (isValid) {
+                console.log('Validation passed, calling submitForm');
+                if (typeof window.logFormSubmission === 'function') {
+                    window.logFormSubmission('✅ Validation passed, calling submitForm()...', 'success');
+                }
                 submitForm();
+            } else {
+                console.log('Validation failed');
+                if (typeof window.logFormSubmission === 'function') {
+                    window.logFormSubmission('❌ Validation failed, form not submitted', 'error');
+                }
             }
         });
 
         // Real-time validation
         const inputs = form.querySelectorAll('input, textarea, select');
-        inputs.forEach(input => {
+        console.log('Found form inputs:', inputs.length);
+        
+        inputs.forEach((input, index) => {
+            console.log(`Input ${index}:`, input.id || input.name || 'no-id', input.type);
+            
             input.addEventListener('blur', function() {
+                console.log('Blur event on:', this.id || this.name || 'no-id');
                 validateField(this);
             });
 
@@ -164,19 +201,76 @@ function initContactForm() {
 // Form validation functions
 function validateForm() {
     const form = document.getElementById('contact-form');
-    const inputs = form.querySelectorAll('input[required], textarea[required], select[required]');
     let isValid = true;
-
-    inputs.forEach(input => {
-        if (!validateField(input)) {
+    
+    // Clear all previous errors
+    const allFields = form.querySelectorAll('input, textarea, select');
+    allFields.forEach(field => clearErrors(field));
+    
+    // Check required name
+    const nameField = form.querySelector('#name');
+    if (!nameField?.value?.trim()) {
+        showError(nameField, 'Name is required.');
+        isValid = false;
+    }
+    
+    // Check that either email OR phone is provided
+    const emailField = form.querySelector('#email');
+    const phoneField = form.querySelector('#phone');
+    const emailValue = emailField?.value?.trim();
+    const phoneValue = phoneField?.value?.trim();
+    
+    if (!emailValue && !phoneValue) {
+        showError(emailField, 'Either email or phone number is required.');
+        showError(phoneField, 'Either email or phone number is required.');
+        isValid = false;
+    } else {
+        // Validate email format if provided
+        if (emailValue && !isValidEmail(emailValue)) {
+            showError(emailField, 'Please enter a valid email address.');
             isValid = false;
         }
-    });
-
+        // Validate phone format if provided
+        if (phoneValue && !isValidPhone(phoneValue)) {
+            showError(phoneField, 'Please enter a valid phone number.');
+            isValid = false;
+        }
+    }
+    
+    // Check required service
+    const serviceField = form.querySelector('#service');
+    if (!serviceField?.value) {
+        showError(serviceField, 'Please select a service.');
+        isValid = false;
+    }
+    
+    // Check required checkbox
+    const checkbox = form.querySelector('input[type="checkbox"][required]');
+    if (!checkbox?.checked) {
+        showError(checkbox, 'You must agree to be contacted.');
+        isValid = false;
+    }
+    
+    // Check message and offer options if empty
+    const messageField = form.querySelector('#message');
+    const messageValue = messageField?.value?.trim();
+    if (!messageValue) {
+        const proceed = confirm('Your message is empty. Would you like to send anyway or go back to add a message?\n\nClick OK to send without message, Cancel to go back and edit.');
+        if (!proceed) {
+            messageField?.focus();
+            return false;
+        }
+    }
+    
     return isValid;
 }
 
 function validateField(field) {
+    if (!field) {
+        console.error('validateField: field is null');
+        return false;
+    }
+    
     const value = field.value.trim();
     const fieldType = field.type;
     const fieldName = field.name;
@@ -187,9 +281,14 @@ function validateField(field) {
     clearErrors(field);
 
     // Required field validation
-    if (field.hasAttribute('required') && !value) {
-        errorMessage = `${getFieldLabel(fieldName)} is required.`;
-        isValid = false;
+    if (field.hasAttribute('required')) {
+        if (fieldType === 'checkbox' && !field.checked) {
+            errorMessage = 'You must agree to the terms to continue.';
+            isValid = false;
+        } else if (fieldType !== 'checkbox' && !value) {
+            errorMessage = `${getFieldLabel(fieldName)} is required.`;
+            isValid = false;
+        }
     }
     // Email validation
     else if (fieldType === 'email' && value && !isValidEmail(value)) {
@@ -240,67 +339,268 @@ function getFieldLabel(fieldName) {
 }
 
 function showError(field, message) {
+    if (!field || !field.parentNode) {
+        console.error('showError: Invalid field or parentNode');
+        return;
+    }
+    
     field.classList.add('error');
     field.classList.remove('success');
     
     // Remove existing error message
-    const existingError = field.parentNode.querySelector('.error');
+    const existingError = field.parentNode.querySelector('.field-error');
     if (existingError) {
         existingError.remove();
     }
     
     // Add new error message
     const errorElement = document.createElement('div');
-    errorElement.className = 'error';
+    errorElement.className = 'field-error';
+    errorElement.style.color = '#dc3545';
+    errorElement.style.fontSize = '0.875rem';
+    errorElement.style.marginTop = '0.25rem';
     errorElement.textContent = message;
     field.parentNode.appendChild(errorElement);
 }
 
 function showSuccess(field) {
+    if (!field) {
+        console.error('showSuccess: field is null');
+        return;
+    }
+    
     field.classList.remove('error');
     field.classList.add('success');
     clearErrors(field);
 }
 
 function clearErrors(field) {
+    if (!field || !field.parentNode) {
+        console.error('clearErrors: Invalid field or parentNode');
+        return;
+    }
+    
     field.classList.remove('error');
-    const errorElement = field.parentNode.querySelector('.error');
+    const errorElement = field.parentNode.querySelector('.field-error');
     if (errorElement) {
         errorElement.remove();
     }
 }
 
-// Form submission
+// Contact form submission
 function submitForm() {
-    const form = document.getElementById('contact-form');
-    const submitBtn = form.querySelector('.btn-primary');
-    const originalText = submitBtn.textContent;
+    console.log('submitForm() called');
     
-    // Show loading state
-    submitBtn.innerHTML = '<span class="loading"></span> Sending...';
-    submitBtn.disabled = true;
+    try {
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission('📋 submitForm() function called', 'info');
+        }
+        
+        const form = document.getElementById('contact-form');
+        if (!form) {
+            console.error('submitForm: Contact form not found');
+            if (typeof window.logFormSubmission === 'function') {
+                window.logFormSubmission('❌ Contact form not found in submitForm()', 'error');
+            }
+            return;
+        }
+        
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (!submitBtn) {
+            console.error('submitForm: Submit button not found');
+            if (typeof window.logFormSubmission === 'function') {
+                window.logFormSubmission('❌ Submit button not found in submitForm()', 'error');
+            }
+            return;
+        }
+        
+        const originalText = submitBtn.textContent;
+        console.log('Form and button found successfully');
+        
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission('✅ Form and submit button found successfully', 'success');
+        }
+        
+        // Show loading state
+        submitBtn.innerHTML = '<span class="loading"></span> Sending...';
+        submitBtn.disabled = true;
 
-    // Simulate form submission (replace with actual submission logic)
-    setTimeout(() => {
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission('🔄 Button disabled, showing loading state...', 'info');
+        }
+
+        // Gather form data safely with detailed logging
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission('🔍 Starting form data gathering...', 'info');
+        }
+    
+        const formData = {};
+        const fieldIds = ['name', 'email', 'phone', 'company', 'service', 'budget', 'timeline', 'message'];
+        
+        fieldIds.forEach(fieldId => {
+            try {
+                if (typeof window.logFormSubmission === 'function') {
+                    window.logFormSubmission(`🔍 Processing field: ${fieldId}`, 'info');
+                }
+                
+                const field = form.querySelector(`#${fieldId}`);
+                if (field) {
+                    if (typeof window.logFormSubmission === 'function') {
+                        window.logFormSubmission(`🔍 Field ${fieldId} found, accessing value...`, 'info');
+                    }
+                    
+                    const fieldValue = field.value;
+                    formData[fieldId] = fieldValue || '';
+                    
+                    if (typeof window.logFormSubmission === 'function') {
+                        window.logFormSubmission(`✅ Field ${fieldId}: '${fieldValue || 'EMPTY'}'`, 'success');
+                    }
+                } else {
+                    formData[fieldId] = '';
+                    if (typeof window.logFormSubmission === 'function') {
+                        window.logFormSubmission(`⚠️ Field ${fieldId}: NOT FOUND`, 'warning');
+                    }
+                }
+            } catch (error) {
+                formData[fieldId] = '';
+                if (typeof window.logFormSubmission === 'function') {
+                    window.logFormSubmission(`❌ Error accessing field ${fieldId}: ${error.message}`, 'error');
+                    window.logFormSubmission(`📍 Error stack for ${fieldId}: ${error.stack}`, 'error');
+                }
+            }
+        });
+    
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission(`📝 Form data collected: ${JSON.stringify(formData, null, 2)}`, 'info');
+        }
+        
+        // Backend URL for submission
+        const backendUrl = `https://${window.location.hostname}/api/contact`;
+        
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission(`🌐 Submitting to: ${backendUrl}`, 'info');
+        }
+        
+        // Submit form data to backend
+        console.log('Submitting form to:', backendUrl);
+    
+        // Log fetch start
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission('🌐 Starting fetch request...', 'info');
+        }
+    
+        fetch(backendUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => {
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission(`📡 Received response: ${response.status} ${response.statusText}`, response.ok ? 'success' : 'error');
+        }
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission('📝 Parsing response JSON...', 'info');
+        }
+        
+        return response.json();
+    })
+    .then(data => {
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission(`✅ Response data received: ${JSON.stringify(data)}`, 'success');
+        }
+        
         // Reset button
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
         
-        // Show success message
-        showSuccessMessage();
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission('🔄 Submit button reset', 'info');
+        }
         
-        // Reset form
-        form.reset();
+        if (data.success) {
+            console.log('Form submitted successfully:', data.message);
+            if (typeof window.logFormSubmission === 'function') {
+                window.logFormSubmission(`🎉 Form submitted successfully: ${data.message}`, 'success');
+            }
+            showSuccessMessage(data.message);
+            
+            // Reset form
+            form.reset();
+            
+            // Clear field states
+            const inputs = form.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.classList.remove('success', 'error');
+            });
+            
+            if (typeof window.logFormSubmission === 'function') {
+                window.logFormSubmission('🔄 Form reset and cleared', 'info');
+            }
+        } else {
+            console.error('Form submission failed:', data.error);
+            if (typeof window.logFormSubmission === 'function') {
+                window.logFormSubmission(`❌ Backend error: ${data.error}`, 'error');
+            }
+            showErrorMessage(data.error || 'Unknown error occurred');
+        }
+    })
+    .catch(error => {
+        console.error('Form submission error:', error);
         
-        // Clear field states
-        const inputs = form.querySelectorAll('input, textarea, select');
-        inputs.forEach(input => {
-            input.classList.remove('success', 'error');
-        });
-    }, 2000);
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission(`💥 Fetch error: ${error.name}: ${error.message}`, 'error');
+        }
+        
+        // Reset button
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission('🔄 Submit button reset after error', 'warning');
+        }
+        
+        if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
+            if (typeof window.logFormSubmission === 'function') {
+                window.logFormSubmission('🚫 Network connectivity error detected', 'error');
+            }
+            showErrorMessage('Network error - unable to connect to server');
+        } else {
+            showErrorMessage(`Failed to submit form: ${error.message}`);
+        }
+        
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission('📋 Error message displayed to user', 'warning');
+        }
+    });
+    
+    } catch (error) {
+        console.error('submitForm: Unexpected error:', error);
+        if (typeof window.logFormSubmission === 'function') {
+            window.logFormSubmission(`💥 Unexpected error in submitForm: ${error.message}`, 'error');
+            window.logFormSubmission(`📍 Error stack: ${error.stack}`, 'error');
+        }
+        
+        // Reset button if it got stuck
+        const form = document.getElementById('contact-form');
+        const submitBtn = form?.querySelector('button[type="submit"]');
+        if (submitBtn) {
+            submitBtn.textContent = 'Send Message';
+            submitBtn.disabled = false;
+        }
+        
+        alert('An unexpected error occurred. Please try again or contact support.');
+    }
 }
 
-function showSuccessMessage() {
+function showSuccessMessage(message) {
     const form = document.getElementById('contact-form');
     
     // Create success message
@@ -308,7 +608,7 @@ function showSuccessMessage() {
     successDiv.className = 'success-message';
     successDiv.innerHTML = `
         <div style="background: #d4edda; color: #155724; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid #c3e6cb;">
-            <strong>Thank you!</strong> Your message has been sent successfully. We'll get back to you within 24 hours.
+            <strong>Thank you!</strong> ${message || 'Your message has been sent successfully. We\'ll get back to you within 24 hours.'}
         </div>
     `;
     
@@ -321,6 +621,35 @@ function showSuccessMessage() {
     
     // Scroll to success message
     successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function showErrorMessage(message) {
+    const form = document.getElementById('contact-form');
+    
+    // Remove existing messages
+    const existingMessages = form.parentNode.querySelectorAll('.success-message, .error-message');
+    existingMessages.forEach(msg => msg.remove());
+    
+    // Create error message
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'error-message';
+    errorDiv.innerHTML = `
+        <div style="background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid #f5c6cb;">
+            <strong>❌ Error:</strong> ${message}
+            <br><br>
+            <p>Please try again, or contact us directly at <a href="mailto:hello@katalog.tech">hello@katalog.tech</a></p>
+        </div>
+    `;
+    
+    form.parentNode.insertBefore(errorDiv, form);
+    
+    // Remove error message after 10 seconds
+    setTimeout(() => {
+        errorDiv.remove();
+    }, 10000);
+    
+    // Scroll to error message
+    errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 // Utility functions
@@ -431,21 +760,7 @@ window.addEventListener('popstate', function(e) {
     setTimeout(initPageSpecificFeatures, 100);
 });
 
-// Performance optimization: Preload critical images
-function preloadImages() {
-    const criticalImages = [
-        'logo/FullColor_TransparentBg_1280x1024_72dpi.png',
-        'images/wallhaven-1j9xgg.png'
-    ];
-    
-    criticalImages.forEach(src => {
-        const img = new Image();
-        img.src = src;
-    });
-}
-
-// Initialize preloading
-document.addEventListener('DOMContentLoaded', preloadImages);
+// Removed preloadImages function - images don't exist
 
 // Hero Canvas Animation
 function initHeroAnimation() {
@@ -554,7 +869,7 @@ function initHeroAnimation() {
     };
 }
 
-// Export functions for use in other scripts if needed
+// Export utility functions for use in other scripts
 window.KatalogJS = {
     validateField,
     showError,
